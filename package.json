@@ -1,0 +1,29 @@
+{
+  "name": "mcp-a2a-node-example",
+  "version": "1.0.0",
+  "description": "Ejemplo de cliente/servidor MCP y agentes IA con protocolo A2A en Node.js",
+  "type": "module",
+  "main": "src/demo.js",
+  "scripts": {
+    "start:mcp-server": "node src/mcp/server.js",
+    "start:worker": "node src/a2a/worker-agent.js",
+    "demo": "node src/demo.js"
+  },
+  "keywords": [
+    "mcp",
+    "a2a",
+    "ai-agent",
+    "nodejs"
+  ],
+  "author": "jaisato",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.13.2",
+    "express": "^4.21.2",
+    "openai": "^4.104.0",
+    "zod": "^3.24.1"
+  }
+}
