@@ -231,3 +231,11 @@ efímero. No necesita claves, modelos ni servicios externos. Las herramientas
 aritméticas exigen números JSON finitos: rechazan cadenas, booleanos, nulos,
 operandos ausentes y operaciones cuyo resultado desborda a infinito. El worker
 conserva esas validaciones y responde con `task.error` ante entradas inválidas.
+
+### Pruebas del ciclo de vida del worker
+
+`npm test` incluye `test/worker-start.test.js`, que verifica el arranque con un
+puerto local ocupado, el reintento después de liberarlo, la prevención de un
+segundo arranque y el cierre repetido. No invoca herramientas MCP ni
+proveedores LLM. `start()` rechaza su promesa ante errores de escucha y
+permite reintentar.

@@ -63,8 +63,21 @@ export function createWorkerAgent({
     agentId,
     get port() { return server?.address()?.port ?? port; },
     async start() {
-      await new Promise((resolve) => {
-        server = app.listen(port, () => resolve());
+      if (server) {
+        throw new Error("El worker ya está iniciado");
+      }
+      await new Promise((resolve, reject) => {
+        const startingServer = app.listen(port);
+        server = startingServer;
+        const onError = (error) => {
+          if (server === startingServer) server = undefined;
+          reject(error);
+        };
+        startingServer.once("error", onError);
+        startingServer.once("listening", () => {
+          startingServer.off("error", onError);
+          resolve();
+        });
       });
     },
     async stop() {
@@ -79,6 +92,7 @@ export function createWorkerAgent({
             return;
           }
 
+          server = undefined;
           resolve();
         });
       });
