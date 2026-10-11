@@ -63,14 +63,17 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
   const { name, arguments: args } = request.params;
 
   if (name === "sum") {
-    const a = Number(args?.a);
-    const b = Number(args?.b);
+    const a = args?.a;
+    const b = args?.b;
 
-    if (Number.isNaN(a) || Number.isNaN(b)) {
+    if (!Number.isFinite(a) || !Number.isFinite(b)) {
       throw new McpError(ErrorCode.InvalidParams, "sum requiere a y b numericos");
     }
 
     const result = a + b;
+    if (!Number.isFinite(result)) {
+      throw new McpError(ErrorCode.InvalidParams, "sum requiere un resultado finito");
+    }
 
     return {
       content: [{ type: "text", text: JSON.stringify({ tool: "sum", a, b, result }) }],
@@ -78,10 +81,10 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
   }
 
   if (name === "multiply") {
-    const a = Number(args?.a);
-    const b = Number(args?.b);
+    const a = args?.a;
+    const b = args?.b;
 
-    if (Number.isNaN(a) || Number.isNaN(b)) {
+    if (!Number.isFinite(a) || !Number.isFinite(b)) {
       throw new McpError(
         ErrorCode.InvalidParams,
         "multiply requiere a y b numericos",
@@ -89,6 +92,9 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
     }
 
     const result = a * b;
+    if (!Number.isFinite(result)) {
+      throw new McpError(ErrorCode.InvalidParams, "multiply requiere un resultado finito");
+    }
 
     return {
       content: [

@@ -61,7 +61,7 @@ export function createWorkerAgent({
 
   return {
     agentId,
-    port,
+    get port() { return server?.address()?.port ?? port; },
     async start() {
       await new Promise((resolve) => {
         server = app.listen(port, () => resolve());
@@ -92,8 +92,8 @@ async function executeTaskWithMcp(task, input = {}) {
   try {
     if (task === "math.add") {
       const mcpResponse = await client.callTool("sum", {
-        a: Number(input.a),
-        b: Number(input.b),
+        a: input.a,
+        b: input.b,
       });
 
       return {
@@ -105,8 +105,8 @@ async function executeTaskWithMcp(task, input = {}) {
 
     if (task === "math.multiply") {
       const mcpResponse = await client.callTool("multiply", {
-        a: Number(input.a),
-        b: Number(input.b),
+        a: input.a,
+        b: input.b,
       });
 
       return {
