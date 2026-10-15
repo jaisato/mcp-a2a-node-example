@@ -223,3 +223,11 @@ Response:
 ## Licencia
 
 MIT
+
+## Pruebas locales
+
+`npm test` ejecuta pruebas MCP por stdio y HTTP contra un worker en puerto
+efímero. No necesita claves, modelos ni servicios externos. Las herramientas
+aritméticas exigen números JSON finitos: rechazan cadenas, booleanos, nulos,
+operandos ausentes y operaciones cuyo resultado desborda a infinito. El worker
+conserva esas validaciones y responde con `task.error` ante entradas inválidas.
