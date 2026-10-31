@@ -11,7 +11,8 @@ export const A2AMessageSchema = z.object({
   from: z.string().min(1),
   to: z.string().min(1),
   timestamp: z.string().datetime(),
-  payload: z.record(z.any()),
+  // zod 4 exige el esquema de la clave; antes z.record(valor) la daba por string.
+  payload: z.record(z.string(), z.any()),
 });
 
 export function validateA2AMessage(message) {
